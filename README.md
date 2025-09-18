@@ -1,0 +1,2 @@
+# Stud
+Record mngt sys
