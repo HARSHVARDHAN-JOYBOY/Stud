@@ -1,0 +1,154 @@
+#include<stdio.h>
+void main()
+{
+	int r,c,i,j,count1=0,count2=0,a=1,b=1;
+	printf("Enter rows and columns respectively : ");
+	scanf("%d%d",&r,&c);
+	int arr1[r][c],arr2[r][c];
+	
+	printf("\n Enter elements of first array enter total %d elements : ",r*c);
+	
+	for(i=0;i<r;i++)
+	{
+		for(j=0;j<c;j++)
+		{
+			scanf("%d",&arr1[i][j]);
+		}
+	}
+	printf("\n Enter elements of second array enter total %d elements : ",r*c);
+	
+	for(i=0;i<r;i++)
+	{
+		for(j=0;j<c;j++)
+		{
+			scanf("%d",&arr2[i][j]);
+		}
+	}
+	//couning non zero elements of first array 
+	for(i=0;i<r;i++)
+	{
+		for(j=0;j<c;j++)
+		{
+			if(arr1[i][j]!=0)
+			{
+				count1++;	
+			}
+		}
+	}
+	//couning non zero elements of second array 
+	for(i=0;i<r;i++)
+	{
+		for(j=0;j<c;j++)
+		{
+			if(arr2[i][j]!=0)
+			{
+				count2++;
+			}
+		}
+	}
+
+	int sp1[count1+1][3];
+	sp1[0][0]=r;
+	sp1[0][1]=c;
+	sp1[0][2]=count1;
+	for(i=0;i<r;i++)
+	{
+		for(j=0;j<c;j++)
+		{
+			if(arr1[i][j]!=0)
+			{
+				if(a<=count1)
+				{
+					sp1[a][0]=i;
+					sp1[a][1]=j;
+					sp1[a][2]=arr1[i][j];
+					a++;
+				}
+			
+				
+			}			
+		}
+	}
+
+	int sp2[count2+1][3];
+	sp2[0][0]=r;
+	sp2[0][1]=c;
+	sp2[0][2]=count2;
+	for(i=0;i<r;i++)
+	{
+		for(j=0;j<c;j++)
+		{
+			if(arr2[i][j]!=0)
+			{
+				if(b<=count2)
+				{
+					sp2[b][0]=i;
+					sp2[b][1]=j;
+					sp2[b][2]=arr2[i][j];
+					b++;
+				}
+			}
+		}
+	}
+	
+	
+	
+	
+	
+	
+//	printf("non zero elements of array 1 is %d and array 2 is %d  ",count1,count2);
+	
+	printf("\n Printing elements from array 1 : \n");
+
+	for(i=0;i<r;i++)
+	{
+		for(j=0;j<c;j++)
+		{
+			printf(" %d ",arr1[i][j]);
+		}
+		printf("\n");
+	}
+	
+	printf("\n");
+	
+		printf("\n Printing elements from array 2 : \n");
+	for(i=0;i<r;i++)
+	{
+		for(j=0;j<c;j++)
+		{
+			printf(" %d ",arr2[i][j]);
+		}
+		printf("\n");
+	}
+	
+	
+	
+	printf("\n");
+	
+	printf("\n Sparse matrix of Array 1 : \n");
+	for(i=0;i<=count1;i++)
+	{
+		for(j=0;j<3;j++)
+		{
+			printf(" %d ",sp1[i][j]);
+		}
+		printf("\n");
+	}
+	printf("\n Sparse matrix of Array 2 : \n");
+	for(i=0;i<=count2;i++)
+	{
+		for(j=0;j<3;j++)
+		{
+			printf(" %d ", sp2[i][j]);
+		}
+		printf("\n");
+	}
+	
+}
+
+
+
+
+
+
+
